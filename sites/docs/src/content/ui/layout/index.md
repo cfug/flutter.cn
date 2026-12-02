@@ -244,9 +244,9 @@ displays the widget.
 大多数 widget 都有一个 [`build()`][] 方法，
 在应用的 `build()` 方法中实例化和返回一个 widget 会让它显示出来。
 
-<a id="non-material-apps" aria-hidden="true"></a>
-<a id="material-apps" aria-hidden="true"></a>
-<a id="cupertino-apps" aria-hidden="true"></a>
+<FragmentTarget id="non-material-apps" />
+<FragmentTarget id="material-apps" />
+<FragmentTarget id="cupertino-apps" />
 
 <Tabs key="app-type-tabs" wrapped="true">
 
@@ -1084,8 +1084,8 @@ only Material apps can use the Material Components library.
 任何 app 都可以使用 widget 库，
 但是 Material 库中的组件只能在 Material app 中使用。
 
-<a id="standard-widgets" aria-hidden="true"></a>
-<a id="materials-widgets" aria-hidden="true"></a>
+<FragmentTarget id="standard-widgets" />
+<FragmentTarget id="materials-widgets" />
 
 <Tabs key="widget-types-tabs" wrapped="true">
 

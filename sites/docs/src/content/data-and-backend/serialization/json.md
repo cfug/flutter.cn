@@ -195,7 +195,8 @@ approach is covered in more detail in the
 还是有一些库提供了基于代码生成的方便使用的 API，
 这个方法的更多细节在 [代码生成库][code generation libraries] 部分。
 
-<a id="manual-encoding"></a>
+<FragmentTarget id="manual-encoding" />
+
 ## Serializing JSON manually using dart:convert
 
 ## 使用 dart:convert 手动序列化 JSON 数据
@@ -381,7 +382,8 @@ and decoding for you.  Luckily, there is!
 如果有一些东西可以帮你处理 JSON 编码和解码就好了。
 幸运的是，已经有了！
 
-<a id="code-generation"></a>
+<FragmentTarget id="code-generation" />
+
 ## Serializing JSON using code generation libraries
 
 ## 使用代码生成库序列化 JSON 数据

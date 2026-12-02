@@ -102,7 +102,7 @@ navigate to a local URL in the browser of your choice.
 你还可以使用 Windows 上的 `edge` 浏览器，
 或者使用 `web-server` 在浏览器中访问本地服务的 URL。
 
-<a id="hot-reload-web" aria-hidden="true" ></a>
+<FragmentTarget id="hot-reload-web" />
 
 :::note Hot reload on the web
 As of the Flutter 3.35 release,

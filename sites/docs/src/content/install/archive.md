@@ -123,7 +123,7 @@ coordinate feature landing effectively.
 我们让每个人都能对齐各自的开发周期，
 并高效地协调特性的合入。
 
-<a id="what-is-a-branch-cutoff-date" aria-hidden="true"></a>
+<FragmentTarget id="what-is-a-branch-cutoff-date" />
 
 ### What is a branch cutoff date? {:#branch-cutoff}
 
@@ -144,7 +144,7 @@ guarantee inclusion in the next stable release.
 
   **截止日期之后：** 你的 PR 将等到下一个发布周期。
 
-<a id="2026-schedule" aria-hidden="true"></a>
+<FragmentTarget id="2026-schedule" />
 
 ### 2027 release schedule {:#release-schedule}
 
@@ -226,7 +226,7 @@ For example: [`flutter/flutter@3.38.0-0.1.pre...3.38.0-0.2.pre`](https://github.
 例如：[`flutter/flutter@3.38.0-0.1.pre...3.38.0-0.2.pre`](https://github.com/flutter/flutter/compare/3.38.0-0.1.pre...3.38.0-0.2.pre)
 :::
 
-<a id="master-channel" aria-hidden="true"></a>
+<FragmentTarget id="master-channel" />
 
 ## Main channel
 
@@ -249,7 +249,7 @@ $ git clone -b main https://github.com/flutter/flutter.git
 $ ./flutter/bin/flutter --version
 ```
 
-<a id="install-from-an-archive" aria-hidden="true"></a>
+<FragmentTarget id="install-from-an-archive" />
 
 ## More information
 

@@ -27,6 +27,15 @@ class DefaultLayout extends PageLayout {
   /// before the page paints and the site header includes a theme switcher.
   bool get supportsDarkMode => false;
 
+  /// Additional font stylesheet URLs required by this layout.
+  List<String> get additionalFontUrls => const [];
+
+  /// The suffix for the document title of pages using this layout,
+  /// unless a page sets its own `titleBase`.
+  ///
+  /// If `null`, falls back to the site's `titleBase`, if any.
+  String? get titleBase => null;
+
   @override
   Component buildLayout(Page page, Component child) {
     final pageData = page.data.page;
@@ -65,14 +74,22 @@ class DefaultLayout extends PageLayout {
       _ => null,
     };
     final titleBase =
-        (pageData['titleBase'] ?? siteData['titleBase']) as String?;
+        (pageData['titleBase'] ?? this.titleBase ?? siteData['titleBase'])
+            as String?;
     final documentTitle = titleBase == null ? title : '$title | $titleBase';
 
-    final canonicalUrl = switch (page.data.page['canonical']) {
-      final String url when url.trim().isNotEmpty => url.trim(),
-      _ => siteBaseUrl.resolve(page.url).toString(),
+    final noIndex =
+        pageData['noindex'] == true || pageData['noindex'] == 'true';
+    final pageUrl = _absoluteUrl(siteBaseUrl, page.url);
+    final canonicalUrl = switch (pageData['canonical']) {
+      false || 'false' => null,
+      final String url when url.trim().isNotEmpty => _absoluteUrl(
+        siteBaseUrl,
+        url.trim(),
+      ),
+      _ => noIndex ? null : pageUrl,
     };
-    final socialPageUrl = _absoluteUrl(siteBaseUrl, canonicalUrl);
+    final socialPageUrl = canonicalUrl ?? pageUrl;
 
     return AsyncBuilder(
       builder: (context) async {
@@ -95,7 +112,9 @@ class DefaultLayout extends PageLayout {
             ),
 
             meta(name: 'description', content: description),
-            link(rel: 'canonical', href: canonicalUrl),
+            if (noIndex) const meta(name: 'robots', content: 'noindex'),
+            if (canonicalUrl != null)
+              link(rel: 'canonical', href: canonicalUrl),
             meta(
               name: 'twitter:card',
               content: socialImage != null ? 'summary_large_image' : 'summary',
@@ -142,32 +161,7 @@ class DefaultLayout extends PageLayout {
             ),
             // docs.flutter.cn
             const link(rel: 'preconnect', href: 'https://files.flutter-io.cn'),
-
-            // Set up site fonts and icons.
-            // const link(
-            //   href: 'https://fonts.googleapis.cn/css2?family=Google+Sans+Flex:opsz,wght@6..120,400..700&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&display=swap',
-            //   rel: 'stylesheet',
-            // ),
-            // const link(
-            //   rel: 'stylesheet',
-            //   href:
-            //       'https://fonts.googleapis.cn/css2?'
-            //       'family=Roboto+Serif:ital,opsz,wght@'
-            //       '0,8..72,400..700;1,8..72,400..700'
-            //       '&display=swap',
-            // ),
-            // const link(
-            //   href: 'https://fonts.googleapis.cn/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block',
-            //   rel: 'stylesheet',
-            // ),
-
-            // const link(
-            //   rel: 'stylesheet',
-            //   href:
-            //    'https://fonts.googleapis.com/css2?'
-            //    'family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@'
-            //    '24,400,0..1,0&display=block',
-            // ),
+            // const link(rel: 'preconnect', href: 'https://www.gstatic.com'),
 
             // docs.flutter.cn
             const link(
@@ -178,6 +172,22 @@ class DefaultLayout extends PageLayout {
               href: 'https://files.flutter-io.cn/fonts/material-icons/material-icons-symbols-outlined.css',
               rel: 'stylesheet',
             ),
+
+            // Set up site fonts and icons.
+            // const link(
+            //   href: 'https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..120,400..700&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&display=swap',
+            //   rel: 'stylesheet',
+            // ),
+            // const link(
+            //   href:
+            //       'https://fonts.googleapis.com/css2?'
+            //       'family=Material+Symbols+Rounded:'
+            //       'opsz,wght,FILL,GRAD@20..48,400,0..1,0'
+            //       '&display=block',
+            //   rel: 'stylesheet',
+            // ),
+            for (final font in additionalFontUrls)
+              link(rel: 'stylesheet', href: font),
 
             const script(
               src: 'https://files.flutter-io.cn/static/deps/lite-youtube/1.8.1/lite-youtube.js',

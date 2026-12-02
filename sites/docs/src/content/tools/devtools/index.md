@@ -80,8 +80,8 @@ your existing IDE or command-line based development workflow.
 
 我们希望你将开发工具与现有的 IDE 或基于命令行的开发流程结合起来使用。
 
-<a id="how-do-i-install-devtools"></a>
-<a id="install-devtools"></a>
+<FragmentTarget id="how-do-i-install-devtools" />
+<FragmentTarget id="install-devtools" />
 
 ## How to launch DevTools {:#start}
 

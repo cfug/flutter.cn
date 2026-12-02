@@ -181,7 +181,7 @@ how Flutter performs a hero animation.
 请阅读 [hero 动画基本结构](#basic-structure) 来学习如何构建 hero 动画代码，
 以及 [幕后](#behind-the-scenes) 来了解 Flutter 如何显示一个 hero 动画。
 
-<a id="basic-structure"></a>
+<FragmentTarget id="basic-structure" />
 
 ## Basic structure of a hero animation
 
@@ -459,7 +459,7 @@ implement hero animations:
 
 :::
 
-<a id="standard-hero-animation-code"></a>
+<FragmentTarget id="standard-hero-animation-code" />
 
 ### What's going on?
 
@@ -726,7 +726,7 @@ hero 从一个页面飞至另一页的同时由圆形过渡到矩形，
 这个过渡的效果示例，
 请参见 Material motion spec 中的 [径向过渡][Radial transformation]。
 
-<a id="radial-hero-animation-code"></a>
+<FragmentTarget id="radial-hero-animation-code" />
 
 :::tip 技巧
 <!-- Pro tip -->

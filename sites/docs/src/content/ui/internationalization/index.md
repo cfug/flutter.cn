@@ -77,20 +77,19 @@ You can find the source code for this example in
 
 [`gen_l10n_example`]: {{site.repo.this}}/tree/main/examples/internationalization/gen_l10n_example
 
-### Set up an internationalized app with `flutter_localizations` {:#setting-up}
+### Set up an internationalized app {:#setting-up}
 
-### 使用 `flutter_localizations` 搭建一个国际化应用
+### 搭建一个国际化应用
 
 By default, Flutter only provides US English localizations.
 To add support for other languages,
-an application must specify additional
-`MaterialApp` (or `CupertinoApp`) properties,
-and include a package called `flutter_localizations`.
+configure your `MaterialApp` (or `CupertinoApp`) with
+localization delegates and the locales your app supports.
 
 默认情况下，Flutter 只提供美式英语的本地化。
-如果想要添加其他语言，你的应用必须指定额外的
-`MaterialApp` 或者 `CupertinoApp` 属性并且
-添加一个名为 `flutter_localizations` 的 package。
+如果想要添加其他语言，
+请在 `MaterialApp`（或 `CupertinoApp`）中配置
+本地化委托以及应用支持的区域设置。
 
 To begin, start by creating a new Flutter application
 in a directory of your choice with the `flutter create` command.
@@ -101,50 +100,52 @@ in a directory of your choice with the `flutter create` command.
 $ flutter create <name_of_flutter_app>
 ```
 
-Flutter projects will soon be encouraged to
-use the `material_ui` and `cupertino_ui` packages,
-but the `flutter create` command hasn't yet been updated to do this by default.
-You can get ahead of things and migrate now by running the following command:
+New projects created with `flutter create` depend on the
+[`material_ui`][] package, which provides the Material widgets
+and their localizations.
+If you're adding localization to an existing project that still imports
+`package:flutter/material.dart` or `package:flutter/cupertino.dart`,
+first migrate it to the standalone design packages by running:
 
-不久之后，Flutter 项目将更推荐使用 `material_ui` 和 `cupertino_ui` package，
-但 `flutter create` 命令尚未更新，目前尚未默认采取这一设置。
-你可以先一步执行以下命令来进行迁移：
+使用 `flutter create` 创建的新项目依赖于 [`material_ui`][] package，
+该 package 提供了 Material widget 以及本地化支持。
+如果你仍然要为导入
+`package:flutter/material.dart` 或 `package:flutter/cupertino.dart` 的项目
+添加本地化功能，
+请先通过运行以下命令将其迁移到独立的 package：
 
 ```console
 $ dart fix --apply --code=migrate_design_widgets
 ```
 
-To use `flutter_localizations`, add it and the `intl` package as dependencies:
+To learn more about this migration, check out
+[Migrate to standalone material_ui and cupertino_ui packages][].
 
-想要使用 `flutter_localizations` 的话，
-你需要将它和 `intl` package 一起添加为依赖项：
+如果需要了解此次迁移，
+请参考 [迁移至独立的 material_ui 和 cupertino_ui package][Migrate to standalone material_ui and cupertino_ui packages]。
 
-```console
-$ flutter pub add flutter_localizations:"{sdk: flutter}" intl:any
-```
+[`material_ui`]: {{site.pub-pkg}}/material_ui
+[Migrate to standalone material_ui and cupertino_ui packages]: /release/breaking-changes/material-ui-and-cupertino-ui
 
-This updates your `pubspec.yaml` file with the following entries:
+Because `material_ui` already exports `GlobalMaterialLocalizations`,
+you don't need an extra import:
 
-最终的 `pubspec.yaml` 文件中形如：
-
-<?code-excerpt "gen_l10n_example/pubspec.yaml (flutter-localizations)"?>
-```yaml title="pubspec.yaml" highlightLines=4-6
-dependencies:
-  flutter:
-    sdk: flutter
-  flutter_localizations:
-    sdk: flutter
-  intl: any
-```
-
-Import the package with the `flutter_localizations` prefix:
-
-导入带有 `flutter_localizations` 前缀的 package：
+由于 `material_ui` 已经导出了 `GlobalMaterialLocalizations`，
+因此无需额外的导入：
 
 ```dart
-import 'package:flutter_localizations/flutter_localizations.dart'
-    as flutter_localizations;
+import 'package:material_ui/material_ui.dart';
 ```
+
+:::warning
+Don't import `package:flutter_localizations/flutter_localizations.dart`
+alongside `package:material_ui/material_ui.dart` or
+`package:cupertino_ui/cupertino_ui.dart` without `show` or `hide`.
+`flutter_localizations` exports deprecated copies of
+`GlobalMaterialLocalizations` and `GlobalCupertinoLocalizations`
+(as of Flutter 3.50), which conflict with the standalone packages
+and cause an `ambiguous_import` error.
+:::
 
 Then specify `localizationsDelegates` and `supportedLocales` for
 your `MaterialApp`, `CupertinoApp`, or `WidgetsApp`:
@@ -167,19 +168,36 @@ return const MaterialApp(
 
 :::note
 If your app is based on `CupertinoApp` instead of `MaterialApp`,
-use `GlobalCupertinoLocalizations.delegates`.
+use `GlobalCupertinoLocalizations.delegates` from
+the [`cupertino_ui`][] package.
+If your `CupertinoApp` also uses Material widgets from `material_ui`,
+use `GlobalMaterialLocalizations.delegates` instead,
+which includes the Cupertino and Widgets delegates as well.
 
 If your app is based on `WidgetsApp` instead of `MaterialApp`,
-use `flutter_localizations.GlobalWidgetsLocalizations.delegate`.
+add `flutter_localizations` as a dependency and pass
+`[GlobalWidgetsLocalizations.delegate]` to `localizationsDelegates`:
+
+```dart
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+```
+
+The `show` clause isn't required in a file that doesn't import
+`material_ui` or `cupertino_ui`, but it keeps the deprecated
+`GlobalMaterialLocalizations` and `GlobalCupertinoLocalizations`
+out of scope.
 :::
 
-After depending on `flutter_localizations` and adding the previous code,
+[`cupertino_ui`]: {{site.pub-pkg}}/cupertino_ui
+
+After adding the previous code,
 Flutter localizes the Material and Cupertino libraries
 in the selected supported locale.
 Widgets should be adapted to the localized messages and use
 the appropriate left-to-right or right-to-left layout.
 
-引入 `flutter_localizations` package 并添加了上面的代码之后，
+添加了上面的代码之后，
 Material 和 Cupertino 库现在应该被正确地本地化为受支持的语言环境之一。
 widget 应当与本地化信息保持同步，并具有正确的从左到右或从右到左的布局。 
 
@@ -201,17 +219,17 @@ constructor is still fully valid.
 
 The elements of the `localizationsDelegates` list are
 factories that produce collections of localized values.
-`GlobalMaterialLocalizations.delegate` provides localized
+[`GlobalMaterialLocalizations.delegate`][] provides localized
 strings and other values for the Material Components library.
-`flutter_localizations.GlobalWidgetsLocalizations.delegate`
+`GlobalWidgetsLocalizations.delegate`
 defines the default text direction,
 either left-to-right or right-to-left,
 for the `widgets.dart` library.
 
 `localizationDelegates` 数组是用于生成本地化值集合的工厂。
-`GlobalMaterialLocalizations.delegate` 为 Material 组件库
+[`GlobalMaterialLocalizations.delegate`][] 为 Material 组件库
 提供本地化的字符串和一些其他的值。
-`flutter_localizations.GlobalWidgetsLocalizations.delegate` 为 `widgets.dart` 库
+`GlobalWidgetsLocalizations.delegate` 为 `widgets.dart` 库
 定义了默认的文本排列方向，由左到右或者由右到左。
 
 More information about these app properties, the types they
@@ -222,10 +240,11 @@ structured, is covered on this page.
 它们依赖的类型以及那些国际化的 Flutter app 通常是如何组织的，
 可以继续阅读下面内容。
 
-[language-count]: {{site.api}}/flutter/flutter_localizations/GlobalMaterialLocalizations-class.html
+[`GlobalMaterialLocalizations.delegate`]: {{site.material_ui}}/GlobalMaterialLocalizations/delegate-constant.html
 
-<a id="overriding-locale"></a>
-<a id="overriding-the-locale"></a>
+<FragmentTarget id="overriding-locale" />
+<FragmentTarget id="overriding-the-locale" />
+
 ### Override the locale
 
 ### 重载语言
@@ -284,8 +303,9 @@ widget should re-render in Spanish.
 
 应用热重载后，你将能够发现 `CalendarDatePicker` widget 显示为西班牙语了。
 
-<a id="adding-localized-messages"></a>
-<a id="adding-your-own-localized-messages"></a>
+<FragmentTarget id="adding-localized-messages" />
+<FragmentTarget id="adding-your-own-localized-messages" />
+
 ### Add your own localized messages
 
 ### 添加你自己的本地化信息
@@ -456,6 +476,28 @@ complete the following instructions:
    );
    ```
 
+   :::warning
+   `gen-l10n` also generates an `AppLocalizations.localizationsDelegates`
+   list, but in Flutter 3.50 it still populates that list with the
+   deprecated delegates from `flutter_localizations` instead of
+   `material_ui`.
+   Those delegates don't provide `material_ui`'s `MaterialLocalizations`
+   at all: English still works because `MaterialApp` falls back to its
+   English-only default delegate, but non-English locales fail at runtime.
+   Until [flutter/flutter#191072][] is resolved, build the list yourself
+   from `AppLocalizations.delegate` and
+   `GlobalMaterialLocalizations.delegates`, as in the preceding example.
+
+   The generated file also triggers `deprecated_member_use` warnings.
+   To ignore them until `gen-l10n` is updated, add a `header` to
+   `l10n.yaml` and re-run `flutter gen-l10n`:
+
+   <?code-excerpt "gen_l10n_example/l10n.yaml (header)"?>
+   ```yaml title="l10n.yaml"
+   header: '// ignore_for_file: deprecated_member_use'
+   ```
+   :::
+
 8. Once the Material app has started,
    you can use `AppLocalizations` anywhere in your app:
 
@@ -514,6 +556,7 @@ return MaterialApp(
 ```
 
 [App Resource Bundle]: https://github.com/google/app-resource-bundle
+[flutter/flutter#191072]: {{site.repo.flutter}}/issues/191072
 [`gen_l10n_example`]: {{site.repo.this}}/tree/main/examples/internationalization/gen_l10n_example
 [`MaterialApp.onGenerateTitle`]: {{site.material_ui}}/MaterialApp/onGenerateTitle.html
 
@@ -800,16 +843,14 @@ The resulting string is as follows:
 
 Numbers, including those that represent currency values,
 are displayed very differently in different locales.
-The localizations generation tool in
-`flutter_localizations` uses the
+The `gen-l10n` tool uses the
 [`NumberFormat`]({{site.api}}/flutter/package-intl_intl/NumberFormat-class.html)
 class in the `intl` package to format
 numbers based on the locale and the desired format.
 
 数字，包括那些代表货币价值的数字，
 在不同的本地化环境中显示的方式大相径庭。
-在 `flutter_localizations` 中的本地化生成工具
-使用了 `intl` package 中的 
+`gen-l10n` 工具使用了 `intl` package 中的 
 [`NumberFormat`]({{site.api}}/flutter/intl/NumberFormat-class.html) 
 类，根据本地化和所需的格式来格式化数字。
 
@@ -921,7 +962,8 @@ AppLocalizations.of(context).helloWorldOn(DateTime.utc(1959, 7, 9))
 
 [`DateFormat`]: {{site.api}}/flutter/package-intl_intl/DateFormat-class.html
 
-<a id="ios-specifics"></a>
+<FragmentTarget id="ios-specifics" />
+
 ### Localizing for iOS: Updating the iOS app bundle
 
 ### iOS 本地化：更新 iOS app bundle
@@ -973,7 +1015,8 @@ use the following instructions:
    更新 `ios/Runner.xcodeproj/project.pbxproj` 文件。
    App Store 会使用这些文件来确定应用支持哪些语言和地区。
 
-<a id="advanced-customization"></a>
+<FragmentTarget id="advanced-customization" />
+
 ## Advanced topics for further customization
 
 ## 定制的进阶操作
@@ -983,7 +1026,8 @@ localized Flutter application.
 
 本节介绍自定义本地 Flutter 应用程序的其他方法。
 
-<a id="advanced-locale"></a>
+<FragmentTarget id="advanced-locale" />
+
 ### Advanced locale definition
 
 ### 高级语言环境定义
@@ -1070,7 +1114,8 @@ should also be fully differentiated for more nuanced localization.
 
 [`Localizations`]: {{site.api}}/flutter/widgets/WidgetsApp/supportedLocales.html
 
-<a id="tracking-locale"></a>
+<FragmentTarget id="tracking-locale" />
+
 ### Tracking the locale: The Locale class and the Localizations widget
 
 ### 获取语言环境：Locale 类和 Localizations Widget
@@ -1112,20 +1157,22 @@ Locale myLocale = Localizations.localeOf(context);
 
 [`Locale`]: {{site.api}}/flutter/dart-ui/Locale-class.html
 [`WidgetsApp`]: {{site.api}}/flutter/widgets/WidgetsApp-class.html
-[widgets-global]: {{site.api}}/flutter/flutter_localizations/GlobalWidgetsLocalizations-class.html
+[widgets-global]: {{site.api}}/flutter/widgets/Localizations-class.html
 
-<a id="specifying-supportedlocales" aria-hidden="true"></a>
+<FragmentTarget id="specifying-supportedlocales" />
 
 ### Specifying the app's supported&shy;Locales parameter
 
 ### 指定应用程序 supported­Locales 参数
 
-Although the `flutter_localizations` library
-supports many languages and language variants,
+Although the `material_ui`, `cupertino_ui`, and
+`flutter_localizations` libraries
+support many languages and language variants,
 only English language translations are available by default.
 It's up to the developer to decide exactly which languages to support.
 
-尽管 `flutter_localizations` 库目前支持多种语言和语言变体，
+尽管 `material_ui`、`cupertino_ui` 和 `flutter_localizations` 库
+目前支持多种语言和语言变体，
 但默认情况下仅提供英语译文。
 具体支持哪些语言由开发人员决定。
 
@@ -1258,7 +1305,8 @@ Otherwise, you can skip this section.
 如果你计划使用自定的一套本地化信息，下面的内容会很有帮助。
 反之则可以跳过本节。
 
-<a id="loading-and-retrieving"></a>
+<FragmentTarget id="loading-and-retrieving" />
+
 ### Loading and retrieving localized values
 
 ### 加载和获取本地化值
@@ -1351,7 +1399,8 @@ tooltip: MaterialLocalizations.of(context).backButtonTooltip,
 [`MaterialApp`]: {{site.material_ui}}/MaterialApp-class.html
 [`MaterialLocalizations`]: {{site.material_ui}}/MaterialLocalizations-class.html
 
-<a id="defining-class"></a>
+<FragmentTarget id="defining-class" />
+
 ### Defining a class for the app's localized resources
 
 ### 为 app 的本地化资源定义一个类
@@ -1442,7 +1491,8 @@ In this case that would just be the `DemoLocalizations` class.
 [`intl`]: {{site.pub-pkg}}/intl
 [`Intl.message()`]: {{site.pub-api}}/intl/latest/intl/Intl/message.html
 
-<a id="adding-language"></a>
+<FragmentTarget id="adding-language" />
+
 ### Adding support for a new language
 
 ### 添加支持新的语言
@@ -1637,9 +1687,9 @@ class _NnMaterialLocalizationsDelegate
 ```
 
 For more information about localization strings,
-check out the [flutter_localizations README][].
+check out the [material_ui localizations README][].
 
-需要了解更多关于本地化字符串的内容，可以查看 [flutter_localizations README][]。
+需要了解更多关于本地化字符串的内容，可以查看 [material_ui localizations README][]。
 
 Once you've implemented your language-specific subclasses of
 `GlobalMaterialLocalizations` and `LocalizationsDelegate`,
@@ -1667,12 +1717,26 @@ const MaterialApp(
 ),
 ```
 
+:::note
+`GlobalWidgetsLocalizations` is only exported by
+`package:flutter_localizations`, which also exports a deprecated
+`GlobalMaterialLocalizations`.
+To avoid an `ambiguous_import` error with `package:material_ui`,
+the example uses `show` to import only `GlobalWidgetsLocalizations`:
+
+<?code-excerpt "add_language/lib/main.dart (imports)"?>
+```dart
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:material_ui/material_ui.dart';
+```
+:::
+
 [`add_language`]: {{site.repo.this}}/tree/main/examples/internationalization/add_language/lib/main.dart
 
-[flutter_localizations README]: {{site.repo.flutter}}/blob/main/packages/flutter_localizations/lib/src/l10n/README.md
-[`GlobalMaterialLocalizations`]: {{site.api}}/flutter/flutter_localizations/GlobalMaterialLocalizations-class.html
+[material_ui localizations README]: {{site.repo.packages}}/blob/main/packages/material_ui/lib/src/l10n/README.md
+[`GlobalMaterialLocalizations`]: {{site.material_ui}}/GlobalMaterialLocalizations-class.html
 
-<a id="alternative-internationalization-workflows"></a>
 ## Alternative internationalization workflows
   
 ## 其他的国际化方法
@@ -1682,7 +1746,8 @@ your Flutter application.
 
 本节主要介绍国际化 Flutter 应用的不同方法。
 
-<a id="alternative-class"></a>
+<FragmentTarget id="alternative-class" />
+
 ### An alternative class for the app's localized resources
 
 ### 应用程序本地化资源的替代类
@@ -1760,7 +1825,8 @@ class DemoLocalizationsDelegate
 
 [`SynchronousFuture`]: {{site.api}}/flutter/foundation/SynchronousFuture-class.html
 
-<a id="dart-tools"></a>
+<FragmentTarget id="dart-tools" />
+
 ### Using the Dart intl tools
 
 ### 附录：使用 Dart intl 工具

@@ -25,6 +25,7 @@ final class DashFooter extends StatelessComponent {
                 src: '/assets/images/cn/flutter-cn-logo-text-horizontal-white.svg',
                 alt: 'Flutter logo',
                 width: 164,
+                height: 46,
               ),
             ],
           ),

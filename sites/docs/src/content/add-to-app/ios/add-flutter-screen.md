@@ -472,8 +472,6 @@ for more explorations on latency and memory usage.
 请参阅 [加载顺序和性能][Loading sequence and performance]，
 了解更多关于延迟和内存使用的探讨。
 
-<a id="using-the-flutterappdelegate" aria-hidden="true"></a>
-
 ## Using FlutterAppDelegate and FlutterSceneDelegate
 
 As of Flutter 3.41, `UIScene` support is the default for iOS apps,

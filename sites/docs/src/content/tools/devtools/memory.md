@@ -664,7 +664,7 @@ The quantities plotted on the y-axis are as follows:
 [frog]: https://dartfrog.vgv.dev/
 [heroku]: {{site.yt.watch}}?v=nkTUMVNelXA
 
-<a id="profile-tab" aria-hidden="true"></a>
+<FragmentTarget id="profile-tab" />
 
 ### Profile Memory tab
 
@@ -722,7 +722,7 @@ or other tools, download the data in CSV format.
 如需在 Google Sheets 或其他工具中进行更深入的分析，
 可以下载 CSV 格式的数据。
 
-<a id="trace-tab" aria-hidden="true"></a>
+<FragmentTarget id="trace-tab" />
 
 ### Trace Instances tab
 

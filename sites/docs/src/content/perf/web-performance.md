@@ -29,7 +29,7 @@ read the Flutter blog post
 请参阅 Flutter 博客文章
 [优化 Flutter Web 加载速度的最佳实践][article]。
 
-[article]: {{site.flutter-blog}}/best-practices-for-optimizing-flutter-web-loading-speed-7cc0df14ce5c
+[article]: {{site.flutter-blog}}/best-practices-for-optimizing-flutter-web-loading-speed
 :::
 
 To emit custom timeline events from Dart code, use the `dart:developer`

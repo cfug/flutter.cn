@@ -140,7 +140,7 @@ and it now looks like the following figure:
 此时，widget 树中首次出现「分支」，
 现在它看起来像下图：
 
-<img src='/assets/images/docs/tutorial/widget_tree_with_app_bar.png' width="320px" alt="A screenshot that resembles the popular game Wordle.">
+<img src='/assets/images/docs/tutorial/widget_tree_with_app_bar.png' width="320px" alt="A widget tree diagram: MainApp → MaterialApp → Scaffold, branching to AppBar → Align → Text and Center → Tile.">
 
 
 ### 为游戏页面布局创建 widget

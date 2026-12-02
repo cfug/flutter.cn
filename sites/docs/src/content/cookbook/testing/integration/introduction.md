@@ -110,10 +110,10 @@ The other guides in this section explain how to use integration tests to validat
 
 本小节的其他指南说明如何使用集成测试验证 [功能][functionality] 和 [性能][performance] 。
 
-[functionality]: /testing/integration-tests/
+[functionality]: /testing/integration-tests
 [integration_test]: {{site.repo.flutter}}/tree/main/packages/integration_test
 [Migrating from flutter_driver]: /release/breaking-changes/flutter-driver-migration
 [patrol]: {{site.pub-pkg}}/patrol
 [Patrol setup guide]: https://patrol.leancode.co/getting-started
-[performance]: /cookbook/testing/integration/profiling/
+[performance]: /cookbook/testing/integration/profiling
 [widget tests]: /testing/overview#widget-tests

@@ -234,10 +234,10 @@ class ChatPage extends StatelessWidget {
 ```
 
 
-For a complete example, check out the [gemini.dart] and [vertex.dart][]
+For a complete example, check out the [gemini.dart][] and [vertex.dart][]
 examples.
 
-完整示例请参阅 [gemini.dart] 与 [vertex.dart][vertex.dart] 示例。
+完整示例请参阅 [gemini.dart][] 与 [vertex.dart][] 示例。
 
 [options]:
     https://firebase.google.com/docs/ai-logic/models

@@ -378,7 +378,7 @@ in the context of a package or dependency.
 标记仅从当前的 **应用程序** package 中读取，
 在 package 或依赖项的上下文中不起作用。
 
-<a id="disable-swift-package-manager-field" aria-hidden="true"></a>
+<FragmentTarget id="disable-swift-package-manager-field" />
 
 #### enable-swift-package-manager field {: #enable-swift-package-manager }
 
@@ -690,7 +690,7 @@ To learn more, visit [Internationalizing Flutter apps][].
 
 更多信息，参考 [Flutter 的国际化][Internationalizing Flutter apps]。
 
-[Internationalizing Flutter apps]: /ui/accessibility-and-internationalization/internationalization
+[Internationalizing Flutter apps]: /ui/internationalization
 
 ### licenses field {: #licenses }
 

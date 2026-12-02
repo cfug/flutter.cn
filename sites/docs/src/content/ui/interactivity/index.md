@@ -229,7 +229,7 @@ install), you are good to go!
 [iOS 模拟器][iOS simulator] 或者 [Android 模拟器][Android emulator]
 （Flutter 安装部分介绍过），你就可以开始了！
 
-<a id="step-1"></a>
+<FragmentTarget id="step-1" />
 
 ### Step 1: Decide which object manages the widget's state
 
@@ -256,7 +256,7 @@ and how state might be managed, in [Managing state][].
 你可以在 [状态管理][Managing state] 中了解更多
 关于 widget 和状态的分离以及如何管理状态的信息。
 
-<a id="step-2"></a>
+<FragmentTarget id="step-2" />
 
 ### Step 2: Subclass StatefulWidget
 
@@ -301,7 +301,7 @@ see [Libraries and imports][], a section in the
 
 :::
 
-<a id="step-3"></a>
+<FragmentTarget id="step-3" />
 
 ### Step 3: Subclass State
 
@@ -420,7 +420,7 @@ void _toggleFavorite() {
 }
 ```
 
-<a id="step-4"></a>
+<FragmentTarget id="step-4" />
 
 ### Step 4: Plug the stateful widget into the widget tree
 
@@ -586,7 +586,7 @@ on the `Container`.
 
 这些示例使用 [`GestureDetector`][] 捕获 `Container` 上的用户动作。
 
-<a id="self-managed" aria-hidden="true"></a>
+<FragmentTarget id="self-managed" />
 
 ### The widget manages its own state
 
@@ -696,7 +696,7 @@ class MyApp extends StatelessWidget {
 
 <hr>
 
-<a id="parent-managed"></a>
+<FragmentTarget id="parent-managed" />
 
 ### The parent widget manages the widget's state
 
@@ -820,7 +820,7 @@ class TapboxB extends StatelessWidget {
 
 <hr>
 
-<a id="mix-and-match"></a>
+<FragmentTarget id="mix-and-match" />
 
 ### A mix-and-match approach
 

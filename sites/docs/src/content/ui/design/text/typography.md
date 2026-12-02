@@ -244,4 +244,4 @@ uses a custom shader.
 请查看 Flutter 博客文章 [Playful typography with Flutter][article]。
 相关示例还使用了自定义着色器。
 
-[article]: {{site.flutter-blog}}/playful-typography-with-flutter-f030385058b4
+[article]: {{site.flutter-blog}}/playful-typography-with-flutter

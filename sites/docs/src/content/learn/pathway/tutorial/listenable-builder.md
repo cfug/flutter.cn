@@ -46,7 +46,7 @@ View 层就是你的 UI，在 Flutter 中，
 当其提供的 `ChangeNotifier` 调用 `notifyListeners()` 时会自动重建。
 
 [`ListenableBuilder`]: {{site.api}}/flutter/widgets/ListenableBuilder-class.html
-[`ChangeNotifier`]: {{site.api}}/flutter/foundation/ChangeNotifier-class.html
+[`ChangeNotifier`]: {{site.api}}/flutter/package-listen_listen/ChangeNotifier-class.html
 
 ### 创建文章视图 widget
 <!-- Create the article view widget -->

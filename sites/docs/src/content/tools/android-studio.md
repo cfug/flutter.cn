@@ -18,7 +18,7 @@ keywords: Android Studio,IntelliJ,安装,检查更新,创建新项目
   </li>
 </ul>
 
-<a id="installation-and-setup" aria-hidden="true"></a>
+<FragmentTarget id="installation-and-setup" />
 
 ## Installation and setup {: #setup}
 

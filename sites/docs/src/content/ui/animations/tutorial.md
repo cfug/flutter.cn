@@ -405,7 +405,7 @@ and it passes the `Animation` object to `AnimatedLogo`:
 
 **源代码：** [animate2][]
 
-<a id="monitoring"></a>
+<FragmentTarget id="monitoring" />
 
 ## Monitoring the progress of the animation
 

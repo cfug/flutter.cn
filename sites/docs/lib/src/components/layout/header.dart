@@ -36,7 +36,8 @@ class DashHeader extends StatelessComponent {
             img(
               src: '/assets/images/cn/flutter-cn-logo-default.svg',
               alt: 'Flutter CN logo',
-              attributes: {'width': '28'},
+              width: 28,
+              height: 35,
             ),
             span(
               classes: 'name',

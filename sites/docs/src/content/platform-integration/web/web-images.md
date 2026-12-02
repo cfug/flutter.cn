@@ -34,7 +34,7 @@ read the Flutter blog post
 请阅读 Flutter 博客文章
 [Best practices for optimizing Flutter web loading speed][article]。
 
-[article]: {{site.flutter-blog}}/best-practices-for-optimizing-flutter-web-loading-speed-7cc0df14ce5c
+[article]: {{site.flutter-blog}}/best-practices-for-optimizing-flutter-web-loading-speed
 :::
 
 ## Background

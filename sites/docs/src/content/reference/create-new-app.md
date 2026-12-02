@@ -462,7 +462,7 @@ check out the [IntelliJ for Flutter reference][ij-more].
 [ij-run]: /tools/android-studio#running-and-debugging
 [ij-set-org]: /tools/android-studio#set-the-company-domain
 
-<a id="project-idx" aria-hidden="true"></a>
+<FragmentTarget id="project-idx" />
 
 ## Antigravity
 

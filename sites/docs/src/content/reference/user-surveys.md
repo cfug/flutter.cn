@@ -45,12 +45,14 @@ We run two types of surveys:
 We use the responses you submit via survey to improve
 Flutter and Dart. We store this information independent
 of the information sent to Google via analytics.
-To see how we used prior surveys to improve Flutter and Dart,
-check out the survey posts on the [Flutter blog][].
+For an example, read
+[How we use user surveys to prioritize engineering effort in Flutter][].
 
 我们通过调查收集的回复用于改进 Flutter 和 Dart。
 这些信息与通过分析发送到 Google 的信息分开存储。
-要了解我们如何利用过往调查改进 Flutter 和 Dart，请参阅 [Flutter blog][] 上的文章。
+请参阅 [How we use user surveys to prioritize engineering effort in Flutter][] 文章。
+
+[How we use user surveys to prioritize engineering effort in Flutter]: {{site.flutter-blog}}/how-we-use-user-surveys-to-prioritize-engineering-effort-in-flutter-october-2018-edition
 
 ## How can I disable it?
 
@@ -65,12 +67,9 @@ To mute survey announcements, you might do one of the following:
    点击消息上的按钮。
 
 2. Opt-out of analytics and crash reporting per the steps
-  given in
-  [Disabling
-analytics reporting](/reference/crash-reporting#disabling-analytics-reporting).
+   given in [Disabling analytics reporting][].
 
-   按照
-   [关闭分析上报](/reference/crash-reporting#disabling-analytics-reporting)
+   按照 [关闭分析上报][Disabling analytics reporting]
    中的步骤退出分析与崩溃报告。
 
-[Flutter blog]: {{site.flutter-blog}}/search?q=survey
+[Disabling analytics reporting]: /reference/crash-reporting#disabling-analytics-reporting

@@ -125,47 +125,34 @@ Coming from another platform? Check out Flutter for:
 了解更多来自社区的内容更新。
 
 <div class="video-wrapper">
-  <span class="video-intro">了解关于 Dart、Flutter 的最新动态！</span>
-  <YouTubeEmbed id="I1uIbGh1dGE" title="Dart 和 Flutter 3.44 的新特性" fullWidth></YouTubeEmbed>
+  <span class="video-intro">了解关于 Dart、Flutter 的最新动态</span>
+  <YouTubeEmbed id="K5Kk-C3IL94"
+      title="What's new in Flutter 3.50 and Dart 3.14"
+      fullWidth></YouTubeEmbed>
 </div>
 <br>
 
-For more of the latest on Dart and Flutter, check out
-the technical sessions from [Google I/O][io-wrap-up],
-like these!
+For more of the latest on Dart, Flutter, and AI,
+explore the technical sessions from [Flutter Create][flutter-create],
+including these highlights:
 
-如果想要了解更多关于 Dart 和 Flutter 的最新动态，
-请观看 [Google I/O][io-wrap-up] 的技术内容，例如下面这些！
+如果想要了解更多关于 Dart、Flutter 和 AI 的最新动态，
+请观看 [Flutter Create][flutter-create] 的技术内容，例如下面这些！
 
 <div class="card-grid">
   <div class="card wrapped-card outlined-card">
     <div class="card-content">
-      <YouTubeEmbed id="UNdQhnpm8GY" title="Vibe once, run anywhere with Google and Antigravity"></YouTubeEmbed>
+      <YouTubeEmbed id="zUpNT8HWoq4"
+          title="How to build on-device AI in Flutter with LiteRT-LM and Gemma"></YouTubeEmbed>
     </div>
   </div>
   <div class="card wrapped-card outlined-card">
     <div class="card-content">
-      <YouTubeEmbed id="O0UjId1VoRU" title="How to write really good Flutter code"></YouTubeEmbed>
+      <YouTubeEmbed id="b-u0t5QF3XY"
+          title="The new way to build custom design libraries with Flutter"></YouTubeEmbed>
     </div>
   </div>
 </div>
-
-Also, we launched a new 4-video series at Google I/O called
-the Full-stack developer guide:
-
-此外，我们在 Google I/O 上发布了一个名为 《Full-stack developer guide》 的视频系列（共 4 集）：
-
-<div class="video-wrapper">
-  <YouTubeEmbed id="hNbY3Bmgojg" title="The Full-stack developer guide" fullWidth></YouTubeEmbed>
-</div>
-
-You can find the 4 videos in this series, as well as a wrap-up video,
-on the [Google I/O wrap-up][io-wrap-up] blog post.
-
-你可以在 [Google I/O 总结][io-wrap-up] 博客文章中
-找到本系列的 4 集视频以及一段总结视频。
-
-[io-wrap-up]: {{site.flutter-blog}}/thats-a-wrap-everything-flutter-at-google-i-o-2026-f316e57186e3
 
 To learn about all of the Flutter video series,
 visit our [videos][] page.
@@ -178,4 +165,5 @@ We release new videos almost every week!
 
 <a class="filled-button" target="_blank" href="https://www.youtube.com/@flutterdev"><!-- Check out the Flutter YouTube channel -->浏览 Flutter YouTube 频道</a>
 
+[flutter-create]: {{site.yt.playlist}}PLXGqqcxNBa1s
 [videos]: /resources/videos

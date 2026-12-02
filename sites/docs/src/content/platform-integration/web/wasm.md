@@ -8,8 +8,8 @@ description: >-
   了解如何在 Flutter WebAssembly (Wasm) 应用中
   构建、运行 JavaScript 和浏览器 API，并实现它们之间的交互操作。
 shortTitle: Wasm
-# last-update: Nov 9, 2026
-last-update: 2026 年 11 月 9 日
+# last-update: Nov 22, 2026
+last-update: 2026 年 11 月 22 日
 ai-translated: true
 ---
 
@@ -210,10 +210,15 @@ unless the server is configured to send specific HTTP headers.
 
 | <t>Name</t><t>名称</t> | <t>Value</t><t>值</t> |
 | :--- | :--- |
-| `Cross-Origin-Embedder-Policy` | `credentialless` or `require-corp` |
+| `Cross-Origin-Embedder-Policy` | `credentialless` (Chromium and Firefox) or `require-corp` (all browsers, including Safari) |
 | `Cross-Origin-Opener-Policy` | `same-origin` |
 
 {:.table .table-striped}
+
+Safari (WebKit) doesn't support `Cross-Origin-Embedder-Policy: credentialless`.
+To enable `window.crossOriginIsolated` and `SharedArrayBuffer` in Safari,
+return `Cross-Origin-Embedder-Policy: require-corp` and add
+`Cross-Origin-Resource-Policy` or CORS headers to cross-origin subresources.
 
 To learn more about these headers, check out
 [Load cross-origin resources without CORP headers using COEP: credentialless][coep].
@@ -224,8 +229,33 @@ serving, refer to [Deploy WebAssembly in production][deploy-wasm].
 关于生产环境的 MIME 类型、预压缩、冷启动优化和 CDN 分发，
 请参考 [在生产环境中部署 WebAssembly][deploy-wasm]。
 
+#### Use multi-threaded mode with GPU workloads {:#multithreaded-rendering}
+
+When `window.crossOriginIsolated` is `true`, Flutter runs its 2D WebAssembly
+rasterizer on a dedicated Web Worker with an `OffscreenCanvas` object.
+This setup offloads display-list rasterization from the browser main thread,
+while your Dart UI code continues to run on the main isolate.
+
+Keep the following behavior in mind for custom GPU or 3D workloads:
+
+- **Custom GPU contexts stay on their host thread**:
+  WebGL2 or WebGPU work that your app runs on its own `<canvas>` element or
+  `OffscreenCanvas` object executes on the thread where you create that context.
+  That context still shares the browser's
+  underlying GPU command queue with Flutter.
+- **Per-frame `ImageBitmap` imports cross worker boundaries**:
+  In multi-threaded mode, importing a new `ImageBitmap` object every frame with
+  `ui_web.createImageFromImageBitmap` or `ui_web.createImageFromTextureSource`
+  transfers handles across Web Worker `postMessage` boundaries.
+  To avoid per-frame texture copies in full-viewport 3D scenes,
+  composite a DOM `<canvas>` element with an `HtmlElementView` widget.
+  Alternatively, force single-threaded WebAssembly rendering by setting the
+  `forceSingleThreadedSkwasm` option to `true` in
+  [Flutter web app initialization][force-st-wasm].
+
 [coep]: https://developer.chrome.com/blog/coep-credentialless-origin-trial
 [deploy-wasm]: /deployment/web#deploy-webassembly-in-production
+[force-st-wasm]: /platform-integration/web/initialization#forcesinglethreadedskwasm
 
 ## Learn more about browser compatibility
 

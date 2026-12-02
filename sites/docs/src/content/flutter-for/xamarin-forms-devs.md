@@ -631,7 +631,7 @@ that can pause, seek, stop and reverse the animation.
 It requires a `Ticker` that signals when vsync happens,
 and produces a linear interpolation between 0 and 1
 on each frame while it's running.
-You then create one or more`Animation`s and attach them to the controller.
+You then create one or more `Animation`s and attach them to the controller.
 
 Flutter 通过 `Animation<double>` 的子类
 `AnimationController` 来暂停、播放、停止以及逆向播放动画。
@@ -2392,7 +2392,7 @@ The equivalent to a `ListView` in Flutter is … a `ListView`!
 在 Flutter 中与 `ListView` 等价的是……一个 `ListView`！
 
 In a Xamarin.Forms `ListView`, you create a `ViewCell`
-and possibly a `DataTemplateSelector`and pass it into the `ListView`,
+and possibly a `DataTemplateSelector` and pass it into the `ListView`,
 which renders each row with what your
 `DataTemplateSelector` or `ViewCell` returns.
 However, you often have to make sure you turn on Cell Recycling
@@ -2829,7 +2829,7 @@ Xamarin.Forms 的 `element` 让你直接查询 `element` 来确定它的任何�
 
 Retrieving information in Flutter is handled by specialized widgets
 and is different from how you are used to.
-If you have a `TextField`or a `TextFormField`,
+If you have a `TextField` or a `TextFormField`,
 you can supply a [`TextEditingController`][]
 to retrieve user input:
 

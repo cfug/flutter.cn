@@ -53,7 +53,7 @@ which triggers UI rebuilds when called.
 获得 `notifyListeners()` 方法的访问权限，
 调用该方法时会触发 UI 重建。
 
-[`ChangeNotifier`]: {{site.api}}/flutter/foundation/ChangeNotifier-class.html
+[`ChangeNotifier`]: {{site.api}}/flutter/package-listen_listen/ChangeNotifier-class.html
 
 ### 创建基本 view model 结构
 <!-- Create the basic view model structure -->

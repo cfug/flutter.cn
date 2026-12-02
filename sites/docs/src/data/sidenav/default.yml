@@ -900,8 +900,8 @@
     - title: 兼容性策略
       permalink: /release/compatibility-policy
     - divider
-    - title: Flutter 文章
-      permalink: https://blog.flutter.dev
+    - title: Flutter 博客
+      permalink: https://flutter.dev/blog
     - title: 最近更新
       permalink: /release/whats-new
 

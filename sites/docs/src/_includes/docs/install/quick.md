@@ -241,7 +241,7 @@ Flutter 正在逐步停止对基于 Intel 的 Mac (x64) 的支持。
 [git-install]: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
 [vscode-install]: https://code.visualstudio.com/docs/setup/setup-overview
 
-<a id="install-flutter" aria-hidden="true"></a>
+<FragmentTarget id="install-flutter" />
 
 ## Install and set up Flutter {: #install}
 

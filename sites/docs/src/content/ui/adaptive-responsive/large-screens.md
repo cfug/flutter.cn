@@ -206,7 +206,7 @@ This involves the following:
 
 另一种方式是使用 `BoxConstraints` 的 `maxWidth` 属性，涉及：
 
-* Wrap the `GridView`in a `ConstrainedBox` and give
+* Wrap the `GridView` in a `ConstrainedBox` and give
   it a `BoxConstraints` with a maximum width set.
 
   用 `ConstrainedBox` 包裹 `GridView`，并设置带最大宽度的 `BoxConstraints`。
@@ -384,7 +384,7 @@ check out [Problem: Navigation rail][], a section in the
 更多信息（及对应示例代码）请参阅文章 [Developing Flutter apps for Large screens][article] 
 中的 [Problem: Navigation rail][] 一节。
 
-[article]: {{site.flutter-blog}}/developing-flutter-apps-for-large-screens-53b7b0e17f10
+[article]: {{site.flutter-blog}}/developing-flutter-apps-for-large-screens
 [`BottomNavigationBar`]: {{site.material_ui}}/BottomNavigationBar-class.html
 [`NavigationRail`]: {{site.material_ui}}/NavigationRail-class.html
-[Problem: Navigation rail]: {{site.flutter-blog}}/developing-flutter-apps-for-large-screens-53b7b0e17f10#:~:text=Problem%3A%20Navigation%20rail1
+[Problem: Navigation rail]: {{site.flutter-blog}}/developing-flutter-apps-for-large-screens#problem-navigation-rail

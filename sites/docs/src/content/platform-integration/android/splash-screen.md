@@ -165,7 +165,7 @@ while the app initializes.
 ## 闪屏 (SplashScreen) API
 
 Android 12 introduced the [`SplashScreen`][] API.
-Use the `SplashScreen` API in your `styles.xml`file.
+Use the `SplashScreen` API in your `styles.xml` file.
 For example:
 
 从 Android 12 开始引入了 [`SplashScreen`][] API。

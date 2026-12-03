@@ -98,10 +98,11 @@ Alternatively, you can do it manually using the following steps:
 
 或者，如果我们想手动操作，可以参考以下方法：
 
-1. Review the
-   [Material Design product icons][launchericons] guidelines for icon design.
+1. Review the Android [adaptive icon guidelines][adaptive-icons]
+   for icon design and sizing specifications.
 
-   查看 [Material Design Product Icons][launchericons] 指南中图标设计部分。
+   查看 Android [adaptive icon guidelines][adaptive-icons]，
+   了解图标设计和尺寸规范。
 
 1. In the `[project]/android/app/src/main/res/` directory,
    place your icon files in folders named using
@@ -130,7 +131,8 @@ Alternatively, you can do it manually using the following steps:
    是否已经替换成我们自己的图标文件。
 
 [flutter_launcher_icons]: {{site.pub}}/packages/flutter_launcher_icons
-[launchericons]: {{site.material}}/styles/icons
+[adaptive-icons]:
+  {{site.android-dev}}/develop/ui/views/launch/icon_design_adaptive
 [config-qual]: {{site.android-dev}}/guide/topics/resources/providing-resources#AlternativeResources
 [applicationtag]: {{site.android-dev}}/guide/topics/manifest/application-element
 
@@ -206,7 +208,8 @@ dependencies {
 [Getting Started guide for Android]: {{site.material}}/develop/android/mdc-android
 [maven-material]: https://maven.google.com/web/index.html#com.google.android.material:material
 
-<a id="signing-the-app"></a>
+<FragmentTarget id="signing-the-app" />
+
 ## Sign the app
 
 ## 为 app 签名
@@ -310,12 +313,13 @@ If not, create one using one of the following methods:
      例如，在 Mac/Linux 上使用 `Program\ Files`，而在 Windows 上可以使用
      `"Program Files"`。
 
-   * The `-storetype JKS` tag is only required for Java 9
-     or newer. As of the Java 9 release,
-     the keystore type defaults to PKS12.
+   * The `-storetype JKS` flag specifies the `JKS` keystore format
+     instead of the default `PKCS12` format used since Java 9
+     (such as JDK 17 and JDK 21).
 
-     只有 Java 9 或更高版本才需要 `-storetype JKS` 标签。
-     从 Java 9 版本开始，keystore 类型默认为 PKS12。
+     `-storetype JKS` 标签指定使用 `JKS` 密钥格式，
+     而非自 Java 9 以来（例如 JDK 17 和 JDK 21）
+     使用默认的 `PKCS12` 格式。
 
    :::
 
@@ -582,91 +586,25 @@ For details, visit [Shrink, obfuscate, and optimize your app][].
 
 ## Enable multidex support
 
-## 启用 multidex 支持
+## 启用 Multidex 支持
 
-When writing large apps or making use of large plugins,
-you might encounter Android's dex limit of 64k methods
-when targeting a minimum API of 20 or below.
-This might also be encountered when running debug versions of your app
-using `flutter run` that doesn't have shrinking enabled.
+Multidex support is built natively into Android API 21 and later.
+Because Flutter's [supported deployment platforms][supported-platforms]
+require Android API 24 or later, Flutter apps don't need manual
+multidex configuration.
 
-当你在编写较大的应用或使用体量较大的插件时，
-你可能会在最低的 API 目标版本低于 20 时，
-遇到 Android 的 dex 的 64k 方法数限制问题。
-当 `flutter run` 以调试模式运行应用时，
-由于缩减机制没有运行，该问题也有可能发生。
+Android API 21 及更高版本原生支持 Multidex。
+由于 Flutter 的 [支持的部署平台][supported-platforms]
+要求 Android API 24 或更高版本，
+因此 Flutter 应用无需手动配置 Multidex。
 
-Flutter tool supports easily enabling multidex.
-The simplest way is to opt into multidex support when prompted.
-The tool detects multidex build errors and
-asks before making changes to your Android project.
-Opting in allows Flutter to automatically depend on
-`androidx.multidex:multidex` and use a generated
-`FlutterMultiDexApplication` as the project's application.
-
-Flutter 工具支持以便捷的方式启用 multidex 支持。
-当工具提示你需要支持时，跟随工具的指示进行调整，是最快的方式。
-Flutter 工具会检测 multidex 的构建错误，并提示你是否要更改 Android 项目。
-在同意的情况下，项目会自动依赖 `androidx.multidex:multidex`，
-并且让项目的 `Application` 继承于 `FlutterMultiDexApplication`。
-
-When you try to build and run your app with the **Run** and **Debug**
-options in your IDE, your build might fail with the following message:
-
-当你尝试在 IDE 中使用 **Run** 和 **Debug** 选项构建和运行应用时，
-你的构建可能会失败，并显示以下信息：
-
-<img src='/assets/images/docs/deployment/android/ide-build-failure-multidex.png'
-  width="100%" alt='Build failure because Multidex support is required'>
-
-To enable multidex from the command line,
-run `flutter run --debug` and select an Android-powered device:
-
-如果要通过命令行启用 multidex，
-请运行 `flutter run --debug` 并选择一个 Android 设备：
-
-<img src='/assets/images/docs/deployment/android/cli-select-device.png'
-  width="100%" alt='Selecting an Android device with the flutter CLI.'>
-
-When prompted, enter `y`.
-The Flutter tool enables multidex support and retries the build:
-
-当出现提示时，请输入 `y`。
-Flutter 工具会启用 multidex 的支持并重新尝试构建：
-
-<img src='/assets/images/docs/deployment/android/cli-multidex-added-build.png'
-  width="100%" alt='The output of a successful build after adding multidex.'>
-
-:::version-note
-
-Multidex support is natively included when targeting
-Android SDK 21 or later.
-
-在设定了目标 Android SDK 版本为 21 和以上时，其已经包含了 Multidex 的原生支持。
-
-:::
-
-You might also choose to manually support multidex by following Android's guides
-and modifying your project's Android directory configuration.
-A [multidex keep file][multidex-keep] must be specified to include:
-
-你也可以根据 Android 的指南，手动配置你的 Android 项目以支持 multidex。
-请务必指定 [multidex keep 文件][multidex-keep] 以包含以下内容：
-
-```plaintext
-io/flutter/embedding/engine/loader/FlutterLoader.class
-io/flutter/util/PathUtils.class
-```
-
-Also, include any other classes used in app startup.
-To learn about adding multidex support manually,
+To learn how Android handles multidex on older API levels,
 consult the official [Android documentation][multidex-docs].
 
-同时也要包含所有在应用启动时加载的其他类。
-参考 [Android 文档的 multidex][multidex-docs]
-了解更详细的手动适配指南。
+如果要了解 Android 在较旧的 API 上如何处理 Multidex，
+请参考 [Android 官方文档][multidex-docs]。
 
-[multidex-keep]: {{site.android-dev}}/studio/build/multidex#keep
+[supported-platforms]: /reference/supported-platforms
 [multidex-docs]: {{site.android-dev}}/studio/build/multidex
 
 ## Review the app manifest
@@ -1054,7 +992,7 @@ Flutter's build by specifying `--build-name` and `--build-number`, respectively.
 `--build-name` 和 `--build-number` 重新指定。
 
 In Android, `build-name` is used as `versionName` while
-`build-number` used as `versionCode`. For details,
+`build-number` is used as `versionCode`. For details,
 refer to [Version your app][] in the Android documentation.
 
 在 Android 中，`build-number` 被用作 `versionCode`，
@@ -1062,8 +1000,8 @@ refer to [Version your app][] in the Android documentation.
 更多信息请参考 Android 文档中的 [为你的应用添加版本][Version your app]。
 
 When you rebuild the app for Android, any updates in
-the version number from the pubspec file will
-update the `versionName` and `versionCode`in the `local.properties` file.
+the version number from the pubspec file update
+the `versionName` and `versionCode` in the `local.properties` file.
 
 当重新构建 Android 应用后，任何在 pubspec 文件所做的版本号更新，
 都将会更新 `local.properties` 文件中的
@@ -1174,7 +1112,7 @@ The resulting app bundle or APK files are located in
 You can use the [`apkanalyzer`][] tool and list the files:
 
 ```sh
-apkanalyzer files list --files-only <SOME-APK> files list --files-only <SOME-APK>
+apkanalyzer files list --files-only <SOME-APK>
 ```
 
 Then look for a file in `/lib/<ARCH>/libflutter.so`.
@@ -1199,8 +1137,7 @@ This is how some reverse engineer an APK to identify it as a Flutter app.
 #### Secondary Evaluation:
 
 Run `apkanalyzer manifest print <SOME-APK>` and look for a `<meta-data>`
-tag with `android:name="flutterEmbedding"`.
-The value can be `1` or `2`.
+tag with `android:name="flutterEmbedding"` and `android:value="2"`.
 
 This command,
 `apkanalyzer manifest print some-flutter-app.apk | grep flutterEmbedding -C 2`,
@@ -1213,16 +1150,16 @@ returns the following output:
 
 **Why this works**
 
-Flutter has had two different embedders,
-and this flag was read to determine which embedder was used.
-[Flutter 3.22][] removed the ability of v1 embedder apps to build.
+Flutter's v2 Android embedding sets `flutterEmbedding` to `2`.
+([Flutter 3.22][] removed support for building apps with the legacy
+v1 embedder, which previously used `1`.)
 This mechanism is not recommended because it's
 unclear how long the `flutterEmbedding` value will
 continue to be included in all Flutter apps.
 Additionally, this won't work for all libraries written
 in Flutter that are imported into Android apps as AAR dependencies.
 
-[Flutter 3.22]: {{site.flutter-blog}}/whats-new-in-flutter-3-22-fbde6c164fe3
+[Flutter 3.22]: {{site.flutter-blog}}/whats-new-in-flutter-3-22
 
 #### Non-technical evaluation
 

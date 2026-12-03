@@ -1,6 +1,13 @@
+@use 'package:site_shared/_sass/base/mixins';
+
+html {
+  // Keep fragment targets below the fixed navigation and event banner.
+  scroll-padding-top: calc(var(--ui-header-height) + 1.25rem);
+}
+
 body {
-  background-color: white;
-  color: var(--grey-6);
+  background-color: var(--site-base-bgColor);
+  color: var(--site-base-fgColor-lighter);
   display: flex;
   flex-direction: column;
   line-height: inherit;
@@ -24,7 +31,7 @@ body {
 
   to {
     opacity: 1;
-    top: 0;
+    transform: translateY(0);
   }
 }
 
@@ -45,7 +52,7 @@ h6 {
   line-height: 1.2;
   letter-spacing: -0.005em;
   font-weight: var(--font-weight-bold);
-  color: black;
+  color: var(--site-heading-fgColor);
 }
 
 :is(h1, h2, h3, h4, h5, h6):not(:where(.post-content *)) {
@@ -79,35 +86,21 @@ h4.eyebrow {
 
 p:not(:where(.post-content *)) {
   line-height: 1.4;
-  color: var(--grey-6);
+  color: var(--site-paragraph-fgColor);
 
   a {
-    color: var(--blue-6);
+    color: var(--site-paragraph-link-fgColor);
   }
 }
 
 .material-symbols {
-  font-family: var(--site-icon-fontFamily);
+  @include mixins.material-symbol;
   font-variation-settings:
     'FILL' 0,
     'wght' 400,
     'GRAD' 0,
     'opsz' 24;
-
-  font-weight: normal;
-  font-style: normal;
-  font-size: 24px;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  display: inline-block;
   vertical-align: middle;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  font-feature-settings: 'liga';
-  -webkit-font-feature-settings: 'liga';
-  -webkit-font-smoothing: antialiased;
   user-select: none;
 
   &.ms-filled {

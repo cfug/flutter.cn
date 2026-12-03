@@ -22,10 +22,10 @@ final class DashFooter extends StatelessComponent {
             attributes: {'title': 'Flutter'},
             [
               img(
-                src:
-                    '/assets/images/cn/flutter-cn-logo-text-horizontal-white.svg',
+                src: '/assets/images/cn/flutter-cn-logo-text-horizontal-white.svg',
                 alt: 'Flutter logo',
                 width: 164,
+                height: 46,
               ),
             ],
           ),
@@ -152,6 +152,23 @@ final class DashFooter extends StatelessComponent {
                   href: '/disclaimer',
                   attributes: {'title': 'Flutter 社区中文资源网站特别说明及免责条款'},
                   [.text('免责声明')],
+                ),
+              ]),
+              // docs.flutter.cn
+              li([
+                a(
+                  href: 'https://beian.miit.gov.cn/',
+                  target: Target.blank,
+                  attributes: {'title': '京ICP备13029451号-3'},
+                  [.text('京ICP备13029451号-3')],
+                ),
+              ]),
+              li([
+                a(
+                  href: 'http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010502062208',
+                  target: Target.blank,
+                  attributes: {'title': '京公网安备11010502062208号'},
+                  [.text('京公网安备11010502062208号')],
                 ),
               ]),
             ]),

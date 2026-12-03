@@ -50,8 +50,8 @@ lay out widgets vertically or horizontally.
 以及用于垂直或水平布局 widget 的较低级 widget，
 例如 [`Column`][] 或 [`Row`][]。
 
-[`Scaffold`]: {{site.api}}/flutter/material/Scaffold-class.html
-[`AppBar`]: {{site.api}}/flutter/material/AppBar-class.html
+[`Scaffold`]: {{site.material_ui}}/Scaffold-class.html
+[`AppBar`]: {{site.material_ui}}/AppBar-class.html
 [`Column`]:  {{site.api}}/flutter/widgets/Column-class.html
 [`Row`]: {{site.api}}/flutter/widgets/Row-class.html
 
@@ -140,7 +140,7 @@ and it now looks like the following figure:
 此时，widget 树中首次出现「分支」，
 现在它看起来像下图：
 
-<img src='/assets/images/docs/tutorial/widget_tree_with_app_bar.png' width="320px" alt="A screenshot that resembles the popular game Wordle.">
+<img src='/assets/images/docs/tutorial/widget_tree_with_app_bar.png' width="320px" alt="A widget tree diagram: MainApp → MaterialApp → Scaffold, branching to AppBar → Align → Text and Center → Tile.">
 
 
 ### 为游戏页面布局创建 widget

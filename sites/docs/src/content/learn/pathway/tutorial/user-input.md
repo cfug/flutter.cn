@@ -39,8 +39,8 @@ In this lesson, build that functionality with two interaction widgets:
 在本课中，使用两个交互 widget 构建该功能：
 [`TextField`][] 和 [`IconButton`][]。
 
-[`TextField`]: {{site.api}}/flutter/material/TextField-class.html
-[`IconButton`]: {{site.api}}/flutter/material/IconButton-class.html
+[`TextField`]: {{site.material_ui}}/TextField-class.html
+[`IconButton`]: {{site.material_ui}}/IconButton-class.html
 
 ### 实现回调函数
 <!-- Implement callback functions -->
@@ -156,7 +156,7 @@ You have seen some of these widgets in previous lessons:
 `Row` and `Padding`. New, though, is the [`Expanded`][] widget.
 When a child of a `Row` (or `Column`) is wrapped in `Expanded`,
 it tells that child to fill all the available space along the main axis
-(horizontal for`Row`, vertical for `Column`) that
+(horizontal for `Row`, vertical for `Column`) that
 hasn't been taken by other children.
 This makes the `TextField` stretch to take up all the space *except*
 what's taken by other widgets in the row.
@@ -771,10 +771,10 @@ This method does the same as the `onSubmitted` callback on the `TextField`.
 
 此方法与 `TextField` 上的 `onSubmitted` 回调作用相同。
 
-[`Icon`]: {{site.api}}/flutter/material/Icons-class.html
-[`TextButton`]: {{site.api}}/flutter/material/TextButton-class.html
-[`ElevatedButton`]: {{site.api}}/flutter/material/ElevatedButton-class.html
-[`IconButton`]: {{site.api}}/flutter/material/IconButton-class.html
+[`Icon`]: {{site.material_ui}}/Icons-class.html
+[`TextButton`]: {{site.material_ui}}/TextButton-class.html
+[`ElevatedButton`]: {{site.material_ui}}/ElevatedButton-class.html
+[`IconButton`]: {{site.material_ui}}/IconButton-class.html
 
 :::note 挑战 - 共享 "on submitted" 逻辑
 <!-- Challenge - Share "on submitted" logic. -->

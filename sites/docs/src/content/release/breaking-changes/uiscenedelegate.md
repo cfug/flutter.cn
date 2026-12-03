@@ -13,6 +13,17 @@ As of the Flutter 3.41 release,
 eligible apps are migrated automatically.
 :::
 
+:::version-note
+Beginning with Xcode 27 (iOS 27 SDK), Apple mandates the `UIScene`
+lifecycle for UIKit apps. Flutter apps built with Xcode 27 that
+do not adopt `UIScene` fail to launch on startup.
+
+In Flutter 3.41 and later, if your project uses an unmodified `AppDelegate`,
+Flutter migrates it automatically. If your project uses a custom `AppDelegate`
+or a Flutter version earlier than 3.41, complete the following manual
+migration steps.
+:::
+
 ## Summary
 
 Apple now requires iOS developers to adopt the `UIScene` lifecycle.
@@ -54,7 +65,7 @@ calls `AppDelegate` methods related to UI state.
 [migration guide for add-to-app]: #migrate-an-add-to-app-integration
 [migration guide for Flutter plugins]: #migrate-a-flutter-plugin
 
-<a id="migration-guide-for-flutter-apps" aria-hidden="true"></a>
+<FragmentTarget id="migration-guide-for-flutter-apps" />
 
 ## Migrate a Flutter app
 
@@ -277,7 +288,13 @@ you can create one by subclassing `FlutterSceneDelegate`:
     import Flutter
     import UIKit
 
-    class SceneDelegate: FlutterSceneDelegate {}
+    class SceneDelegate: FlutterSceneDelegate {
+      override func sceneDidBecomeActive(_ scene: UIScene) {
+        super.sceneDidBecomeActive(scene)
+
+        // Custom logic here.
+      }
+    }
     ```
 
     </Tab>
@@ -300,11 +317,24 @@ you can create one by subclassing `FlutterSceneDelegate`:
 
     @implementation SceneDelegate
 
+    - (void)sceneDidBecomeActive:(UIScene *)scene {
+      [super sceneDidBecomeActive:scene];
+
+      // Custom logic here.
+    }
+
     @end
     ```
 
     </Tab>
     </Tabs>
+
+    :::important
+    When you override a `UISceneDelegate` method that
+    `FlutterSceneDelegate` implements (such as `sceneDidBecomeActive`),
+    always call `super` so `FlutterSceneDelegate` continues
+    forwarding scene callbacks to Flutter and plugins.
+    :::
 
  1. In your `Info.plist` file,
     change the **Delegate Class Name** (`UISceneDelegateClassName`) value
@@ -361,7 +391,7 @@ you can create one by subclassing `FlutterSceneDelegate`:
     </Tab>
     </Tabs>
 
-<a id="migration-guide-for-adding-flutter-to-existing-app-add-to-app" aria-hidden="true"></a>
+<FragmentTarget id="migration-guide-for-adding-flutter-to-existing-app-add-to-app" />
 
 ## Migrate an add-to-app integration
 
@@ -373,7 +403,7 @@ such as [`openURL`][], to plugins such as [`local_auth`][].
 [`openURL`]: {{site.apple-dev}}/documentation/uikit/uiapplicationdelegate/1623112-application
 [`local_auth`]: {{site.pub}}/packages/local_auth
 
-<a id="createupdate-a-scenedelegate" aria-hidden="true"></a>
+<FragmentTarget id="createupdate-a-scenedelegate" />
 
 ### Create or update a SceneDelegate
 
@@ -443,7 +473,7 @@ make the following changes:
 [flutter-app-delegate]: /add-to-app/ios/add-flutter-screen#using-the-flutterappdelegate
 [If your app supports multiple scenes]: #if-your-app-supports-multiple-scenes
 
-<a id="if-you-cant-directly-make-flutterscenedelegate-a-subclass" aria-hidden="true"></a>
+<FragmentTarget id="if-you-cant-directly-make-flutterscenedelegate-a-subclass" />
 
 ### If you can't subclass FlutterSceneDelegate
 
@@ -598,7 +628,7 @@ forward scene lifecycle events to Flutter.
 Flutter doesn't fully support multiple scenes yet,
 but support is in progress.
 
-<a id="migration-guide-for-flutter-plugins" aria-hidden="true"></a>
+<FragmentTarget id="migration-guide-for-flutter-plugins" />
 
 ## Migrate a Flutter plugin
 
@@ -1088,10 +1118,8 @@ When you're ready to re-enable `UIScene` support, remove the underscore.
 Landed in version: 3.38.0-0.1.pre<br>
 In stable release: 3.38
 
-Apple hasn't yet announced when it will enforce the `UIScene` requirement.
-Once Apple changes its warning to an assertion,
-Flutter apps that haven't adopted the `UIScene` lifecycle will
-crash on startup when built with the latest SDK.
+Flutter apps that haven't adopted the `UIScene` lifecycle
+will crash on startup when built with Xcode 27 (iOS 27 SDK).
 
 ## References
 

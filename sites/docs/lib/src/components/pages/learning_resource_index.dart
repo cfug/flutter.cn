@@ -94,8 +94,8 @@ final class _ResourceCard extends StatelessComponent {
       classes: 'monochrome-icon',
       width: 24.px,
       height: 24.px,
-      [
-        const Component.element(
+      const [
+        Component.element(
           tag: 'use',
           attributes: {'href': '/assets/images/social/github.svg#github'},
         ),
@@ -104,10 +104,11 @@ final class _ResourceCard extends StatelessComponent {
     'Dart GitHub' || 'Dart docs' => const img(
       src: '/assets/images/branding/dart/logo.svg',
       width: 24,
+      height: 24,
       alt: 'Dart logo',
     ),
-    'Google Codelab' => svg(width: 24.px, height: 24.px, [
-      const Component.element(
+    'Google Codelab' => svg(width: 24.px, height: 24.px, const [
+      Component.element(
         tag: 'use',
         attributes: {
           'href':
@@ -119,8 +120,8 @@ final class _ResourceCard extends StatelessComponent {
       attributes: {'style': 'color: red'},
       width: 24.px,
       height: 24.px,
-      [
-        const Component.element(
+      const [
+        Component.element(
           tag: 'use',
           attributes: {'href': '/assets/images/social/youtube.svg#youtube'},
         ),
@@ -136,6 +137,7 @@ final class _ResourceCard extends StatelessComponent {
       src: '/assets/images/branding/flutter/icon/1080.png',
       alt: 'Flutter logo',
       width: 24,
+      height: 24,
     ),
   };
 }

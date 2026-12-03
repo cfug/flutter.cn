@@ -5,7 +5,6 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_content/jaspr_content.dart';
-import 'package:site_shared/components/common/button.dart';
 import 'package:site_shared/components/common/material_icon.dart';
 import 'package:site_shared/components/layout/menu_toggle.dart';
 import 'package:site_shared/components/layout/site_switcher.dart';
@@ -37,7 +36,8 @@ class DashHeader extends StatelessComponent {
             img(
               src: '/assets/images/cn/flutter-cn-logo-default.svg',
               alt: 'Flutter CN logo',
-              attributes: {'width': '28'},
+              width: 28,
+              height: 35,
             ),
             span(
               classes: 'name',
@@ -63,7 +63,7 @@ class DashHeader extends StatelessComponent {
             isActive: activeEntry == ActiveNavEntry.learn,
           ),
           _NavItem(
-            href: '/ai/create-with-ai',
+            href: '/ai/get-started',
             label: 'AI',
             isActive: activeEntry == ActiveNavEntry.ai,
           ),
@@ -113,14 +113,6 @@ class DashHeader extends StatelessComponent {
             ),
             const ThemeSwitcher(),
             const SiteSwitcher(),
-
-            if (activeEntry != ActiveNavEntry.learn)
-              const Button(
-                id: 'call-to-action',
-                style: ButtonStyle.filled,
-                content: '开始使用',
-                href: '/learn/pathway',
-              ),
             if (context.page.data['sidenav'] != null) const MenuToggle(),
           ],
         ),

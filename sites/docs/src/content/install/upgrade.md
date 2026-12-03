@@ -17,7 +17,7 @@ Flutter SDK or the packages that your app depends on.
 你都可以使用 `flutter` 命令来升级你的
 Flutter SDK 或者你的应用所依赖的 packages。
 
-<a id="upgrading-the-flutter-sdk" aria-hidden="true"></a>
+<FragmentTarget id="upgrading-the-flutter-sdk" />
 
 ## Upgrade the Flutter SDK
 
@@ -46,8 +46,6 @@ and then run `flutter upgrade`.
 并且想要一个更新的 Flutter SDK 版本，
 可以使用 `flutter channel beta` 命令切换到 **beta** 渠道，
 然后再运行 `flutter upgrade` 命令。
-
-<a id="keep-informed" aria-hidden="true"></a>
 
 ### Keep informed
 
@@ -157,7 +155,7 @@ is at: <https://main-api.flutter.dev>
 
 **main** 分支的最新文档在：<https://main-api.flutter-io.cn>。
 
-<a id="changing-channels" aria-hidden="true"></a>
+<FragmentTarget id="changing-channels" />
 
 ### Change channels
 
@@ -185,7 +183,7 @@ $ flutter channel beta
 $ flutter upgrade
 ```
 
-<a id="switching-to-a-specific-flutter-version" aria-hidden="true"></a>
+<FragmentTarget id="switching-to-a-specific-flutter-version" />
 
 ## Switch to a specific Flutter version
 
@@ -223,7 +221,7 @@ To switch to a specific Flutter version:
    $ git checkout <Flutter version>
    ```
 
-<a id="upgrading-packages" aria-hidden="true"></a>
+<FragmentTarget id="upgrading-packages" />
 
 ## Upgrade packages
 

@@ -140,8 +140,8 @@ Both actions will automatically:
 
   在 Flutter 属性编辑器中加载所选 widget。
 
-[VS Code instructions]: /tools/devtools/vscode/#run-and-debug
-[Android Studio/IntelliJ instructions]: /tools/devtools/android-studio/#run-and-debug
+[VS Code instructions]: /tools/devtools/vscode#run-and-debug
+[Android Studio/IntelliJ instructions]: /tools/devtools/android-studio#run-and-debug
 [Flutter inspector]: /tools/devtools/inspector
 [inspector's widget tree]: /tools/devtools/inspector#flutter-widget-tree
 ["Select Widget Mode"]: /tools/devtools/inspector#inspecting-a-widget

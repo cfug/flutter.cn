@@ -346,7 +346,7 @@ focus.
 
 <?code-excerpt "ui/focus/lib/custom_control_example.dart"?>
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const MyApp());
 
@@ -585,10 +585,12 @@ widget, so don't just create one each time it is built.
 不要在每次 build 时新建。
 
 If you need access to the focus node from the descendant of a `Focus` widget,
-you can call `Focus.of(context)` to obtain the focus node of the nearest `Focus
-`widget to the given context. If you need to obtain the `FocusNode` of a `Focus`
-widget within the same build function, use a [`Builder`][] to make sure you have
-the correct context. This is shown in the following example:
+you can call `Focus.of(context)` to obtain the
+focus node of the nearest `Focus` widget to the given context.
+If you need to obtain the `FocusNode` of a
+`Focus` widget within the same build function,
+use a [`Builder`][] to make sure you have the correct context.
+This is shown in the following example:
 
 若要从 `Focus` widget 的子代访问焦点节点，
 可调用 `Focus.of(context)` 获取距给定 context 最近的 `Focus` widget 的焦点节点。

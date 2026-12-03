@@ -30,32 +30,26 @@ final class BuildSiteCommand extends Command<int> {
   String get name => 'build';
 
   @override
-  Future<int> run() async => buildSite(
+  Future<int> run() => buildSite(
     selectedSite,
     productionRelease: argResults.get<bool>(_releaseFlag, false),
   );
 }
 
 Future<int> buildSite(Site site, {required bool productionRelease}) async {
-  if (installJasprCliIfNecessary() case final jasprInstallResult
-      when jasprInstallResult != 0) {
-    return jasprInstallResult;
-  }
-
   final process = await Process.start(
     Platform.resolvedExecutable,
     [
-      'pub',
-      'global',
       'run',
       'jaspr_cli:jaspr',
       'build',
       '-O4',
       '--extra-js-compiler-option=--no-source-maps',
       '--sitemap-domain=${site.baseUrl}',
-      // Exclude secondary Markdown output files from sitemap.
-      r'--sitemap-exclude=\.md$',
+      // Exclude secondary Markdown, plain-text, XML, and JSON outputs.
+      r'--sitemap-exclude=\.(md|txt|xml|json)$',
       '--dart-define=PRODUCTION=$productionRelease',
+      if (!productionRelease) ...nonProductionDartDefines(),
     ],
     workingDirectory: site.directory,
     mode: ProcessStartMode.inheritStdio,

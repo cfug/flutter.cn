@@ -86,9 +86,9 @@ The [W3C recommends][]:
   大号文字（18 磅及以上常规或 14 磅及以上粗体）至少 3.0:1
 
 You can test contrast using Flutter's [Accessibility Guideline API][].
-For more details on testing, check out the [accessibility testing page](/ui/accessibility/accessibility-testing/).
+For more details on testing, check out the [accessibility testing page](/ui/accessibility/accessibility-testing).
 
-你可以使用 Flutter 的 [Accessibility Guideline API][] 测试对比度。有关测试的更多详情，请参阅[无障碍测试页面](/ui/accessibility/accessibility-testing/)。
+你可以使用 Flutter 的 [Accessibility Guideline API][] 测试对比度。有关测试的更多详情，请参阅[无障碍测试页面](/ui/accessibility/accessibility-testing)。
 
 [W3C recommends]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html
 
@@ -111,9 +111,9 @@ The [W3C] recommends a minimum target size of 44 by 44 CSS pixels.
 [W3C] 建议最小目标尺寸为 44×44 CSS 像素。
 
 You can test tap target size using Flutter's [Accessibility Guideline API][].
-For more details on testing, check out the [accessibility testing page](/ui/accessibility/accessibility-testing/).
+For more details on testing, check out the [accessibility testing page](/ui/accessibility/accessibility-testing).
 
-你可以使用 Flutter 的 [Accessibility Guideline API][] 测试点击目标尺寸。有关测试的更多详情，请参阅[无障碍测试页面](/ui/accessibility/accessibility-testing/)。
+你可以使用 Flutter 的 [Accessibility Guideline API][] 测试点击目标尺寸。有关测试的更多详情，请参阅[无障碍测试页面](/ui/accessibility/accessibility-testing)。
 
 [Android]: https://developer.android.com/guide/topics/ui/accessibility/apps#large-controls
 [iOS]: https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility

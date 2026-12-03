@@ -229,10 +229,9 @@ The resources linked below provide further information about this error.
 以下链接提供更多关于此错误的信息。
 
 * [Flexible (Flutter Widget of the Week)][flexible-video]
+* [Debug an overflow error with the Flutter Inspector][inspector-overflow]
 
-* [How to debug layout issues with the Flutter Inspector][medium-article]
-
-  [如何使用 Flutter Inspector 调试布局问题][medium-article]
+  [使用 Flutter Inspector 调试溢出错误][inspector-overflow]
 
 * [Understanding constraints][]
 
@@ -240,7 +239,7 @@ The resources linked below provide further information about this error.
 
 [its source code]: {{site.repo.flutter}}/blob/c8e42b47f5ea8b5ff7bf2f2b0a2a8e765f1aa51d/packages/flutter/lib/src/widgets/basic.dart#L5166-L5174
 [flexible-video]: {{site.yt.watch}}?v=CI7x0mAZiY0
-[medium-article]: {{site.flutter-blog}}/how-to-debug-layout-issues-with-the-flutter-inspector-87460a7b9db#738b
+[inspector-overflow]: {{site.flutter-blog}}/how-to-debug-layout-issues-with-the-flutter-inspector#layout-problem-1-overflow-error
 [Understanding constraints]: /ui/layout/constraints
 
 ## 'RenderBox was not laid out'
@@ -285,7 +284,7 @@ caused by one of two other errors:
 * 'Vertical viewport was given unbounded height'
 * 'An InputDecorator...cannot have an unbounded width'
 
-<a id="unbounded"></a>
+<FragmentTarget id="unbounded" />
 
 ## 'Vertical viewport was given unbounded height'
 
@@ -395,13 +394,16 @@ further information about this error.
 
 以下链接提供更多关于此错误的信息。
 
-* [How to debug layout issues with the Flutter Inspector][medium-article]
+* [Debug an unbounded height error with the Flutter Inspector][inspector-height]
 
-  [如何使用 Flutter Inspector 调试布局问题][medium-article]
+  [使用 Flutter Inspector 排查高度超出范围的错误][inspector-height]
 
 * [Understanding constraints][]
 
   [理解布局约束][Understanding constraints]
+
+
+[inspector-height]: {{site.flutter-blog}}/how-to-debug-layout-issues-with-the-flutter-inspector#layout-problem-2-unbounded-height-error
 
 ## 'An InputDecorator...cannot have an unbounded width'
 
@@ -697,9 +699,9 @@ check out the following resources:
 
 要进一步了解如何调试错误，尤其是 Flutter 中的布局错误，请参阅以下资源：
 
-* [How to debug layout issues with the Flutter Inspector][medium-article]
+* [How to debug layout issues with the Flutter Inspector][]
 
-  [如何使用 Flutter Inspector 调试布局问题][medium-article]
+  [如何使用 Flutter Inspector 调试布局问题][How to debug layout issues with the Flutter Inspector]
 
 * [Understanding constraints][]
 
@@ -709,4 +711,5 @@ check out the following resources:
 
   [Flutter 架构概览][Flutter architectural overview]
 
+[How to debug layout issues with the Flutter Inspector]: {{site.flutter-blog}}/how-to-debug-layout-issues-with-the-flutter-inspector
 [Flutter architectural overview]: /resources/architectural-overview#layout-and-rendering

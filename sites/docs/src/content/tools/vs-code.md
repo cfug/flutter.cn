@@ -16,7 +16,7 @@ keywords: VS Code,IDE,配置,安装
   </li>
 </ul>
 
-<a id="installation-and-setup" aria-hidden="true"></a>
+<FragmentTarget id="installation-and-setup" />
 
 ## Installation and setup {: #setup}
 
@@ -644,7 +644,7 @@ The Flutter extension includes the following snippets:
 
 Flutter 扩展包括以下片段：
 
-- Prefix `stless`: Create a new subclass of -StatelessWidget`.
+- Prefix `stless`: Create a new subclass of `StatelessWidget`.
 
   前缀 `stless`：创建一个 `StatelessWidget` 子类。
 
@@ -890,7 +890,7 @@ When filing new issues, include [flutter doctor][] output.
 
 [Command Palette]: https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette
 [DevTools]: /tools/devtools
-[flutter doctor]: /resources/bug-reports/#provide-some-flutter-diagnostics
+[flutter doctor]: /resources/bug-reports#provide-some-flutter-diagnostics
 [Flutter inspector]: /tools/devtools/inspector
 [Flutter's build modes]: /testing/build-modes
 [Hot reload]: /tools/hot-reload

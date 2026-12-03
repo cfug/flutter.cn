@@ -116,21 +116,3 @@ Get started by installing Flutter and setting up your development environment:
 [第一步：快速安装](/learn/pathway/quick-install)
 
 <img src="/assets/images/docs/learn/beginner.jpg" alt="Dash with question marks around her; looking curious." class="image-wrapper learn-image-wrapper">
-
-<Card title="反馈" additional-classes="display-card">
-
-We're always looking for ways to improve the Getting Started experience.
-Moving forward, we plan to add more resources to this section of the website.
-We'd love to know what you think and what you'd like to see.
-
-我们一直在寻找改进入门体验的方法。
-接下来，我们计划在本网站这一部分添加更多资源。
-我们很想了解你的想法以及你希望看到的内容。
-
-Please take a moment to share your feedback with us.
-
-请花一点时间与我们分享你的反馈。
-
-<a href="https://google.qualtrics.com/jfe/form/SV_6A9KxXR7XmMrNsy?page='index'" class="outlined-button"><t>Leave feedback</t><t>提交反馈</t></a>
-
-</Card>

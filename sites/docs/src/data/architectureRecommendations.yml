@@ -43,11 +43,11 @@
       confidence: conditional
       confidence-description: |
         处理状态管理的选项很多，最终的决定取决于个人偏好。
-        阅读 [我们对 ChangeNotifier 的推荐](/get-started/fwe/state-management) 或 
+        阅读 [我们对 ChangeNotifier 的推荐](/learn/pathway) 或 
         [其他流行选项](https://docs.flutter.cn/data-and-backend/state-mgmt/options)
       # confidence-description: |
       #   There are many options to handle state-management, and ultimately the decision comes down to personal preference.
-      #   Read about [our ChangeNotifier recommendation](/get-started/fwe/state-management) or [other popular options](https://docs.flutter.cn/data-and-backend/state-mgmt/options).
+      #   Read about [our ChangeNotifier recommendation](/learn/pathway) or [other popular options](https://docs.flutter.cn/data-and-backend/state-mgmt/options).
 
     - recommendation: 不要在 widget 中放置逻辑。
       description: |

@@ -41,7 +41,7 @@ jobs:
           add-paths: |
             ./sites/docs/web/assets/js/host-redirect.min.js
           title: '[🤖bot] Update: host-redirect.min.js'
-          body: 'GitHub Action: [.github/workflows/compile_host_redirect_js.yml](https://github.com/cfug/flutter.cn/blob/main/.github/workflows/compile_host_redirect_js.yml)'
+          body: 'GitHub Action: [.github/workflows/docs-compile-host-redirect-js.yml](https://github.com/cfug/flutter.cn/blob/main/.github/workflows/docs-compile-host-redirect-js.yml)'
           committer: 'cfug-dev <cfug-dev@googlegroups.com>'
           commit-message: '[🤖bot] Update: host-redirect.min.js'
           branch-suffix: timestamp

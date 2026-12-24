@@ -32,7 +32,7 @@ Subsequent tests might then check the state of
 Flutter 测试框架中使用一个名为 `TestTextInput` 的类来跟踪和操作 widgets 测试中的编辑状态。
 个别测试可以通过方法调用来修改此对象的内部状态，
 有时是间接的（例如通过 `SystemChannels.textInput` 设置自己的处理程序）。
-在其之后的的测试可能会检查 `WidgetTester.testTextInput` 的状态，拿到不符合预期的值。
+在其之后的测试可能会检查 `WidgetTester.testTextInput` 的状态，拿到不符合预期的值。
 
 ## Description of change
 

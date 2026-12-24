@@ -167,7 +167,7 @@ folder with the following content:
   of the Flutter project.
 
 **.metadata 文件**
-<br> IDE 用来记录某个 Flutter 项目属性的的隐藏文件。
+<br> IDE 用来记录某个 Flutter 项目属性的隐藏文件。
 
 **pubspec.yaml**
 <br> A yaml file containing metadata that specifies

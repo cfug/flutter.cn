@@ -141,7 +141,7 @@ define the data that needs to be stored. For this example, define a Dog class
 that contains three pieces of data:
 A unique `id`, the `name`, and the `age` of each dog.
 
-在你准备在新建的表里存储狗狗们的信息的的时候，你需要先定义这些数据。
+在你准备在新建的表里存储狗狗们的信息的时候，你需要先定义这些数据。
 例如，定义一个狗类时，每一条狗狗的数据将包含三个字段：
 一个唯一的 `id` ；名字 `name` ；年龄 `age`。
 

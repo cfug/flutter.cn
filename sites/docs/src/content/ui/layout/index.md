@@ -635,7 +635,7 @@ is more than 300 pixels wide, so setting the main axis
 alignment to `spaceEvenly` divides the free horizontal
 space evenly between, before, and after each image.
 
-在以下示例中，3 个图像每个都是是 100 像素宽。
+在以下示例中，3 个图像每个都是 100 像素宽。
 渲染框（在本例中是整个屏幕）宽度超过 300 像素，
 因此设置主轴对齐方式为 `spaceEvenly` 会将
 空余空间在每个图像之间、之前和之后均匀地划分。

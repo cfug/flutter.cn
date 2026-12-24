@@ -91,7 +91,7 @@ held in the `_index` field of the `_MyHomepageState` class.
 In this example, `_index` is ephemeral state.
 
 在下方你可以看到一个底部导航栏中当前被选中的项目是
-如何被被保存在 `_MyHomepageState` 类的 `_index` 变量中。
+如何被保存在 `_MyHomepageState` 类的 `_index` 变量中。
 在这个例子中，`_index` 是一个短时状态。
 
 <?code-excerpt "state_mgmt/simple/lib/src/set_state.dart (ephemeral)" plaster="// ... items ..."?>

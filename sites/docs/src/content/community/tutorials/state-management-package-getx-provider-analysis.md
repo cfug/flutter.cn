@@ -23,7 +23,7 @@ toc: true
 
 ### 「声明式」VS「命令式」分析
 
-以最经典的的计数器例子分析：
+以最经典的计数器例子分析：
 
 ![通过计数器 app 理解 Flutter 的「声明式」和「命令式」]({{site.flutter-files-cn}}/posts/community/tutorial/images/image-20220417103627166.jpg)
 

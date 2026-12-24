@@ -158,7 +158,7 @@ to the normal theme at the appropriate time.
 The Android app now displays the desired launch screen
 while the app initializes.
 
-如此一来，Android 应用程序就会在在初始化时展示对应的启动页面。
+如此一来，Android 应用程序就会在初始化时展示对应的启动页面。
 
 ## SplashScreen API
 

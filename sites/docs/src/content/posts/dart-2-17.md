@@ -93,7 +93,7 @@ void main() {
 
 `dart doc` 生成的 API 文档是大多数 Dart 开发者学习新 API 的重要内容之一。虽然我们的核心库 API长期以来都有丰富的文本描述，但许多开发者告诉我们，他们更喜欢通过阅读示例代码来学习 API。在 Dart 2.17 中，我们检查了所有主要的核心库，为浏览量排名的前 200 个页面添加了详实的示例代码。你可以对比 `dart:convert` 在 [Dart 2.16](https://api.dart.cn/stable/2.16.2/dart-convert/dart-convert-library.html "Dart 2.16 版的 dart:convert API 文档") 和 [2.17](https://api.dart.cn/stable/2.17.0/dart-convert/dart-convert-library.html "Dart 2.17 版的 dart:convert API 文档") 的文档页面查看这些改变，希望这些改变可以帮助你更好地使用 API 文档。
 
-助力生产力的提高不仅是做加法，做减法也同样重要，我们清理了一些堆积的内容，并删除了 SDK 里已弃用的的 API，这将帮助我们保持更小的代码体积，这对新上手的开发者们尤为重要。为此，我们从 `dart:io` 库中删除了 [231 行已弃用的代码](https://dart-review.googlesource.com/c/sdk/+/236840 "Dart SDK 中弃用了 231 行代码")。如果你仍在使用这些已弃用的 API，你可以使用 `dart fix` 进行修复和替换。我们还在继续努力删除 [已弃用的 Dart CLI 工具](https://github.com/dart-lang/sdk/issues/46100 "Dart SDK 中已弃用的命令行工具工具")，本次更新删除了 `dartdoc` 工具 (使用`dart doc` 代替) 和 `pub` 工具 (使用 `dart pub` 或 `flutter pub` 代替)。
+助力生产力的提高不仅是做加法，做减法也同样重要，我们清理了一些堆积的内容，并删除了 SDK 里已弃用的 API，这将帮助我们保持更小的代码体积，这对新上手的开发者们尤为重要。为此，我们从 `dart:io` 库中删除了 [231 行已弃用的代码](https://dart-review.googlesource.com/c/sdk/+/236840 "Dart SDK 中弃用了 231 行代码")。如果你仍在使用这些已弃用的 API，你可以使用 `dart fix` 进行修复和替换。我们还在继续努力删除 [已弃用的 Dart CLI 工具](https://github.com/dart-lang/sdk/issues/46100 "Dart SDK 中已弃用的命令行工具工具")，本次更新删除了 `dartdoc` 工具 (使用`dart doc` 代替) 和 `pub` 工具 (使用 `dart pub` 或 `flutter pub` 代替)。
 
 ## 扩大平台集成和支持
 
